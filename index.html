@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telegram Post Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Telegram tools</p>
+          <h1>Post Generator</h1>
+        </div>
+        <button class="secondary-button" id="resetButton" type="button">Reset</button>
+      </header>
+
+      <section class="workspace">
+        <form class="editor" id="postForm">
+          <div class="form-section">
+            <div class="section-heading">
+              <span>01</span>
+              <h2>Build Identity</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Post type</span>
+                <div class="type-picker" id="typePicker">
+                  <button class="type-trigger" id="typeTrigger" type="button" aria-haspopup="listbox" aria-expanded="false">
+                    <span id="typeLabel">ROM</span>
+                    <span class="date-chevron" aria-hidden="true"></span>
+                  </button>
+                  <input id="postType" type="hidden" value="rom" />
+                  <div class="type-popover" id="typePopover" role="listbox" aria-label="Choose post type" hidden>
+                    <button class="type-option selected" type="button" role="option" aria-selected="true" data-type="rom">
+                      <span class="type-option-icon">R</span>
+                      <span class="type-option-copy"><strong>ROM</strong><small>Android system build</small></span>
+                      <span class="type-option-check" aria-hidden="true">✓</span>
+                    </button>
+                    <button class="type-option" type="button" role="option" aria-selected="false" data-type="kernel">
+                      <span class="type-option-icon">K</span>
+                      <span class="type-option-copy"><strong>Kernel</strong><small>Custom kernel build</small></span>
+                      <span class="type-option-check" aria-hidden="true">✓</span>
+                    </button>
+                  </div>
+                </div>
+              </label>
+              <label class="field field-wide">
+                <span>Tags</span>
+                <input id="tags" type="text" readonly />
+                <small class="field-hint">Automatically generated from the name, build type, Android version, and device codename.</small>
+              </label>
+              <label class="field">
+                <span id="nameLabel">ROM name</span>
+                <input id="romName" type="text" />
+              </label>
+              <label class="field">
+                <span>Version</span>
+                <input id="romVersion" type="text" />
+              </label>
+              <label class="field">
+                <span>Build type</span>
+                <input id="buildType" type="text" />
+              </label>
+              <label class="field">
+                <span>Android version</span>
+                <input id="androidVersion" type="number" min="1" step="1" placeholder="17" />
+              </label>
+              <label class="field">
+                <span>Device codename</span>
+                <input id="deviceCodename" type="text" />
+              </label>
+              <label class="field">
+                <span>Update date</span>
+                <div class="date-picker" id="datePicker">
+                  <button class="date-trigger" id="dateTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2" /><path d="M7.5 3.5v3M16.5 3.5v3M3.5 9h17" /></svg>
+                    <span id="dateLabel">Select a date</span>
+                    <span class="date-chevron" aria-hidden="true"></span>
+                  </button>
+                  <input id="updateDate" type="date" hidden />
+                  <div class="date-popover" id="datePopover" role="dialog" aria-label="Choose update date" hidden>
+                    <div class="calendar-heading">
+                      <button class="calendar-nav" id="previousMonth" type="button" aria-label="Previous month">‹</button>
+                      <strong id="calendarMonth"></strong>
+                      <button class="calendar-nav" id="nextMonth" type="button" aria-label="Next month">›</button>
+                    </div>
+                    <div class="calendar-weekdays" aria-hidden="true">
+                      <span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span>
+                    </div>
+                    <div class="calendar-days" id="calendarDays"></div>
+                    <button class="calendar-clear" id="clearDate" type="button">Clear date</button>
+                  </div>
+                </div>
+              </label>
+              <label class="field">
+                <span>By</span>
+                <input id="byUser" type="text" />
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading">
+              <span>02</span>
+              <h2>Links & Changelog</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Download link</span>
+                <input id="downloadLink" type="url" placeholder="https://..." />
+              </label>
+              <label class="field">
+                <span>Support link</span>
+                <input id="supportLink" type="url" placeholder="https://..." />
+              </label>
+              <label class="field field-wide">
+                <span>Screenshot link</span>
+                <input id="screenshotLink" type="url" placeholder="https://..." />
+              </label>
+              <label class="field field-wide">
+                <span>Changelog</span>
+                <textarea id="changelog" rows="3"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading">
+              <span>03</span>
+              <h2>Notes & Credits</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field field-wide">
+                <span>Notes</span>
+                <textarea id="notes" rows="5"></textarea>
+              </label>
+              <label class="field field-wide">
+                <span>Credits</span>
+                <textarea id="credits" rows="2"></textarea>
+              </label>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <div class="section-heading">
+              <span>04</span>
+              <h2>Channels</h2>
+            </div>
+            <div class="field-grid">
+              <label class="field">
+                <span>Follow</span>
+                <input id="followChannel" type="text" />
+              </label>
+              <label class="field">
+                <span>Join</span>
+                <input id="joinChannel" type="text" />
+              </label>
+            </div>
+          </div>
+        </form>
+
+        <aside class="preview-column">
+          <div class="preview-heading">
+            <div>
+              <p class="eyebrow">Preview</p>
+              <h2>Telegram post</h2>
+            </div>
+            <button class="copy-button" id="copyButton" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8zM5 16H4V5h11v1" /></svg>
+              <span>Copy post</span>
+            </button>
+          </div>
+          <article class="telegram-card">
+            <div class="telegram-top">
+              <div class="avatar">TG</div>
+              <div>
+                <strong>Telegram Channel</strong>
+                <span>Post preview</span>
+              </div>
+              <time>now</time>
+            </div>
+            <div class="telegram-content" id="preview"></div>
+          </article>
+        </aside>
+      </section>
+      <footer class="app-footer">© <span id="copyrightYear"></span> · Made by Wakacaw Project</footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Post copied</div>
+    <script src="app.js"></script>
+  </body>
+</html>
