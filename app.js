@@ -210,15 +210,15 @@ function buildPost() {
   const linkLines = [];
   const linkHtmlLines = [];
   if (downloadLink) {
-    linkLines.push(`▪️[Download](${downloadLink})`);
+    linkLines.push(`▪️Download: ${downloadLink}`);
     linkHtmlLines.push(`▪️<a href="${escapeHtml(downloadLink)}">Download</a>`);
   }
   if (supportLink) {
-    linkLines.push(`▪️[Support](${supportLink})`);
+    linkLines.push(`▪️Support: ${supportLink}`);
     linkHtmlLines.push(`▪️<a href="${escapeHtml(supportLink)}">Support</a>`);
   }
   if (screenshotLink) {
-    linkLines.push(`▪️[Screenshot](${screenshotLink})`);
+    linkLines.push(`▪️Screenshot: ${screenshotLink}`);
     linkHtmlLines.push(`▪️<a href="${escapeHtml(screenshotLink)}">Screenshot</a>`);
   }
   if (headerLines.length) plainBlocks.push(headerLines.join("\n"));
