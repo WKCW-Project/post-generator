@@ -33,6 +33,32 @@ function escapeHtml(value) {
     .replaceAll(">", "&gt;");
 }
 
+function toUnicodeStyle(value, uppercaseOffset, lowercaseOffset) {
+  return [...value]
+    .map((character) => {
+      const codePoint = character.codePointAt(0);
+      if (codePoint >= 65 && codePoint <= 90) {
+        return String.fromCodePoint(uppercaseOffset + codePoint - 65);
+      }
+      if (codePoint >= 97 && codePoint <= 122) {
+        return String.fromCodePoint(lowercaseOffset + codePoint - 97);
+      }
+      if (uppercaseOffset === 0x1d400 && codePoint >= 48 && codePoint <= 57) {
+        return String.fromCodePoint(0x1d7ce + codePoint - 48);
+      }
+      return character;
+    })
+    .join("");
+}
+
+function toUnicodeBold(value) {
+  return toUnicodeStyle(value, 0x1d400, 0x1d41a);
+}
+
+function toUnicodeItalic(value) {
+  return toUnicodeStyle(value, 0x1d434, 0x1d44e);
+}
+
 function linesToList(value) {
   return value
     .split("\n")
@@ -193,32 +219,32 @@ function buildPost() {
 
   if (title || updateDate) {
     if (title) {
-      headerLines.push(title);
+      headerLines.push(toUnicodeBold(title));
       headerHtmlLines.push(`<strong>${escapeHtml(title)}</strong>`);
     }
     if (updateDate) {
-      headerLines.push(`Updated: ${updateDate}`);
+      headerLines.push(`${toUnicodeBold("Updated:")} ${toUnicodeItalic(updateDate)}`);
       headerHtmlLines.push(`<strong>Updated:</strong> <em>${escapeHtml(updateDate)}</em>`);
     }
   }
 
   if (byUser) {
-    headerLines.push(`By ${byUser}`);
+    headerLines.push(`${toUnicodeBold("By")} ${byUser}`);
     headerHtmlLines.push(`<strong>By</strong> ${escapeHtml(byUser)}`);
   }
 
   const linkLines = [];
   const linkHtmlLines = [];
   if (downloadLink) {
-    linkLines.push(`▪️Download: ${downloadLink}`);
+    linkLines.push(`▪️${toUnicodeBold("Download")}: ${downloadLink}`);
     linkHtmlLines.push(`▪️<a href="${escapeHtml(downloadLink)}">Download</a>`);
   }
   if (supportLink) {
-    linkLines.push(`▪️Support: ${supportLink}`);
+    linkLines.push(`▪️${toUnicodeBold("Support")}: ${supportLink}`);
     linkHtmlLines.push(`▪️<a href="${escapeHtml(supportLink)}">Support</a>`);
   }
   if (screenshotLink) {
-    linkLines.push(`▪️Screenshot: ${screenshotLink}`);
+    linkLines.push(`▪️${toUnicodeBold("Screenshot")}: ${screenshotLink}`);
     linkHtmlLines.push(`▪️<a href="${escapeHtml(screenshotLink)}">Screenshot</a>`);
   }
   if (headerLines.length) plainBlocks.push(headerLines.join("\n"));
@@ -227,15 +253,15 @@ function buildPost() {
   if (linkHtmlLines.length) htmlBlocks.push(linkHtmlLines.join("<br>"));
 
   if (changelog.length) {
-    plainBlocks.push(["Changelog", ...changelog].join("\n"));
+    plainBlocks.push([toUnicodeBold("Changelog"), ...changelog].join("\n"));
     htmlBlocks.push(["<strong>Changelog</strong>", ...changelog.map((line) => escapeHtml(line))].join("<br>"));
   }
   if (notes.length) {
-    plainBlocks.push(["Notes", ...notes].join("\n"));
+    plainBlocks.push([toUnicodeBold("Notes"), ...notes].join("\n"));
     htmlBlocks.push(["<strong>Notes</strong>", ...notes.map((line) => escapeHtml(line))].join("<br>"));
   }
   if (credits.length) {
-    plainBlocks.push(["Credits", ...credits].join("\n"));
+    plainBlocks.push([toUnicodeBold("Credits"), ...credits].join("\n"));
     htmlBlocks.push(["<strong>Credits</strong>", ...credits.map((line) => escapeHtml(line))].join("<br>"));
   }
 
